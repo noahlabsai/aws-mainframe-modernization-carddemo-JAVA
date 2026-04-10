@@ -328,3 +328,6 @@ All COBOL programs from the original CardDemo application have been translated t
 Check out other projects translated by SENTINEL IDE by NOAH Labs:
 
 - **[NASA CF → Rust](https://github.com/noahlabsai/NASA-CF-RUST)** — The NASA Core Flight System (cFS) CFDP application translated from C to Rust. Includes the full protocol engine, PDU encoder/decoder, file transfer state machines, and ground command handlers.
+
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/6a4dfa99-15f4-42f0-9443-f5b65e047d82" />
+
