@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>CardDemo - Goodbye</title>
+    <link rel="stylesheet" th:href="@{/css/3270.css}"/>
+</head>
+<body>
+<!--
+  COBOL: EXEC CICS SEND TEXT FROM(CCDA-MSG-THANK-YOU) RETURN
+  Plain text screen displayed on PF3 from sign-on.
+-->
+<div class="screen">
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">&nbsp;</div>
+    <div class="row">
+        <span class="prot-brt" th:text="${message}">Thank you for using CardDemo. Goodbye.</span>
+    </div>
+    <div class="row">&nbsp;</div>
+    <div class="row">
+        <a href="/screen/signon" class="turq" style="text-decoration:underline">Return to Sign-On</a>
+    </div>
+</div>
+</body>
+</html>

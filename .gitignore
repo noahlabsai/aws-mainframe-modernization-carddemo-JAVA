@@ -1,0 +1,16 @@
+target/
+hs_err_pid*.log
+replay_pid*.log
+.mvn/wrapper/maven-wrapper.jar
+.sentinel/
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+.DS_Store
+Thumbs.db
+*.env
+application-local.properties

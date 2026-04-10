@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>CardDemo Account View</title>
+    <link rel="stylesheet" th:href="@{/css/3270.css}"/>
+</head>
+<body>
+<!--
+  BMS Map: COACTV1A from COACTVW.BMS
+  Account View screen — displays account details
+-->
+<div class="screen">
+    <form method="post" th:action="@{/screen/account-view}" id="acctForm">
+        <!-- Row 1-2: Header -->
+        <div class="row">
+            <span class="prot" th:text="${trnname}">CA00</span>
+            <span class="prot">  </span>
+            <span class="header" th:text="${title01}">AWS Mainframe Modernization</span>
+            <span class="prot" style="float:right" th:text="${curdate}">01/01/24</span>
+        </div>
+        <div class="row">
+            <span class="prot" th:text="${pgmname}">COACTVWC</span>
+            <span class="prot">  </span>
+            <span class="header" th:text="${title02}">CardDemo</span>
+            <span class="prot" style="float:right" th:text="${curtime}">12:00:00</span>
+        </div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 4: Title -->
+        <div class="row">
+            <span class="prot-brt">                          Account View                             </span>
+        </div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 6: Account ID input -->
+        <div class="row">
+            <span class="prot">  Account ID  : </span>
+            <input type="text" name="acctId" class="unprot" size="11" maxlength="11"
+                   th:value="${acctIdInput}" autofocus="autofocus"/>
+        </div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 8-15: Account details (protected output) -->
+        <div class="row">
+            <span class="prot">  Status      : </span>
+            <span class="prot-brt" th:text="${acctStatus ?: ''}">&nbsp;</span>
+        </div>
+        <div class="row">
+            <span class="prot">  Current Bal : </span>
+            <span class="yellow" th:text="${acctCurrBal ?: ''}">&nbsp;</span>
+        </div>
+        <div class="row">
+            <span class="prot">  Credit Limit: </span>
+            <span class="turq" th:text="${acctCreditLimit ?: ''}">&nbsp;</span>
+        </div>
+        <div class="row">
+            <span class="prot">  Cash Limit  : </span>
+            <span class="turq" th:text="${acctCashCreditLimit ?: ''}">&nbsp;</span>
+        </div>
+        <div class="row">
+            <span class="prot">  Open Date   : </span>
+            <span class="prot-brt" th:text="${acctOpenDate ?: ''}">&nbsp;</span>
+        </div>
+        <div class="row">
+            <span class="prot">  Exp Date    : </span>
+            <span class="prot-brt" th:text="${acctExpDate ?: ''}">&nbsp;</span>
+        </div>
+        <div class="row">
+            <span class="prot">  Group ID    : </span>
+            <span class="prot-brt" th:text="${acctGroupId ?: ''}">&nbsp;</span>
+        </div>
+        <!-- Blank rows -->
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 20: Error/info message -->
+        <div class="row">
+            <span th:class="${errmsgColor == 'red'} ? 'msg-red' : 'msg-green'"
+                  th:text="${errmsg}">&nbsp;</span>
+        </div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 24: PF keys -->
+        <div class="row pfkeys">
+            <span class="blue">Enter=View  PF3=Return</span>
+        </div>
+        <input type="hidden" name="aidKey" id="aidKey" value="ENTER"/>
+    </form>
+</div>
+<script>
+    document.addEventListener('keydown', function(e) {
+        var aidMap = {'F3': 'PF3', 'Enter': 'ENTER'};
+        if (aidMap[e.key]) {
+            e.preventDefault();
+            document.getElementById('aidKey').value = aidMap[e.key];
+            document.getElementById('acctForm').submit();
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/*
+ * IBM 3270 Terminal Emulation CSS
+ * Mimics the original BMS map rendering from CICS.
+ * 80 columns × 24 rows, green-on-black, monospace.
+ */
+
+@font-face {
+    font-family: '3270';
+    src: local('Courier New'), local('Consolas'), local('monospace');
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #000000;
+    color: #33ff33;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 16px;
+    line-height: 1.4;
+    padding: 10px;
+    min-height: 100vh;
+}
+
+.screen {
+    width: 80ch;
+    margin: 0 auto;
+    min-height: 24em;
+    position: relative;
+}
+
+/* Row layout — each .row is one 3270 screen line */
+.row {
+    white-space: pre;
+    height: 1.4em;
+    overflow: hidden;
+}
+
+/* Protected fields (output only) — green text */
+.prot {
+    color: #33ff33;
+    background: transparent;
+}
+
+/* High-intensity protected — bright white */
+.prot-brt {
+    color: #ffffff;
+    background: transparent;
+    font-weight: bold;
+}
+
+/* Unprotected fields (input) — green with underline */
+.unprot {
+    color: #33ff33;
+    background-color: #001a00;
+    border: none;
+    border-bottom: 1px solid #33ff33;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 16px;
+    outline: none;
+    caret-color: #33ff33;
+}
+
+.unprot:focus {
+    background-color: #003300;
+    border-bottom: 2px solid #66ff66;
+}
+
+/* Dark (hidden) fields — for passwords */
+.unprot-drk {
+    color: #001a00;
+    background-color: #001a00;
+    border-bottom: 1px solid #33ff33;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    caret-color: #33ff33;
+}
+
+.unprot-drk:focus {
+    background-color: #003300;
+}
+
+/* Error message — DFHRED */
+.msg-red {
+    color: #ff3333;
+}
+
+/* Info message — DFHGREEN */
+.msg-green {
+    color: #33ff33;
+}
+
+/* Blue — DFHBLUE (titles) */
+.blue {
+    color: #5555ff;
+}
+
+/* Yellow — DFHYELLO */
+.yellow {
+    color: #ffff33;
+}
+
+/* Turquoise — DFHTURQ */
+.turq {
+    color: #33ffff;
+}
+
+/* Header line styling */
+.header {
+    color: #5555ff;
+    font-weight: bold;
+}
+
+/* PF key bar at bottom */
+.pfkeys {
+    color: #5555ff;
+    position: absolute;
+    bottom: 0;
+    width: 80ch;
+}
+
+/* Hidden AID key field */
+.aid-key {
+    display: none;
+}
+
+/* Form styling */
+form {
+    display: contents;
+}
+
+/* Selection/option highlighting */
+.selected {
+    background-color: #003300;
+}
+
+/* Cursor blink animation */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cursor-field {
+    animation: blink 1s step-end infinite;
+}

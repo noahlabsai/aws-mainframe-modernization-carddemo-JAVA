@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>CardDemo Main Menu</title>
+    <link rel="stylesheet" th:href="@{/css/3270.css}"/>
+</head>
+<body>
+<!--
+  BMS Map: COMEN1A from COMEN01.BMS
+  Original 3270 layout: Main Menu with 11 options
+  Row 01: TRNNAME  TITLE01                    CURDATE
+  Row 02: PGMNAME  TITLE02                    CURTIME
+  Row 04: "Main Menu" centered
+  Row 06-17: Menu options (OPTN001-OPTN012)
+  Row 19: "Your Choice:" + input
+  Row 20: Error message
+  Row 24: PF keys
+-->
+<div class="screen">
+    <form method="post" th:action="@{/screen/main-menu}" id="menuForm">
+        <!-- Row 1: Header line 1 -->
+        <div class="row">
+            <span class="prot" th:text="${trnname}">CM00</span>
+            <span class="prot">  </span>
+            <span class="header" th:text="${title01}">AWS Mainframe Modernization</span>
+            <span class="prot" style="float:right" th:text="${curdate}">01/01/24</span>
+        </div>
+        <!-- Row 2: Header line 2 -->
+        <div class="row">
+            <span class="prot" th:text="${pgmname}">COMEN01C</span>
+            <span class="prot">  </span>
+            <span class="header" th:text="${title02}">CardDemo</span>
+            <span class="prot" style="float:right" th:text="${curtime}">12:00:00</span>
+        </div>
+        <!-- Row 3: blank -->
+        <div class="row">&nbsp;</div>
+        <!-- Row 4: Screen title -->
+        <div class="row">
+            <span class="prot-brt">                             Main Menu                              </span>
+        </div>
+        <!-- Row 5: blank -->
+        <div class="row">&nbsp;</div>
+        <!-- Row 6-17: Menu options -->
+        <div class="row"><span class="turq" th:text="${optn001 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn002 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn003 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn004 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn005 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn006 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn007 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn008 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn009 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn010 ?: ''}">&nbsp;</span></div>
+        <div class="row"><span class="turq" th:text="${optn011 ?: ''}">&nbsp;</span></div>
+        <!-- Row 18: blank -->
+        <div class="row">&nbsp;</div>
+        <!-- Row 19: Option input -->
+        <div class="row">
+            <span class="prot">                Your Choice: </span>
+            <input type="text" name="option" class="unprot" size="2" maxlength="2"
+                   autofocus="autofocus"/>
+        </div>
+        <!-- Row 20: Error message -->
+        <div class="row">
+            <span th:class="${errmsgColor == 'red'} ? 'msg-red' : 'msg-green'"
+                  th:text="${errmsg}">&nbsp;</span>
+        </div>
+        <!-- Row 21-23: blank -->
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 24: PF keys -->
+        <div class="row pfkeys">
+            <span class="blue">Enter=Select  PF3=Sign Off</span>
+        </div>
+        <!-- Hidden AID key -->
+        <input type="hidden" name="aidKey" id="aidKey" value="ENTER"/>
+    </form>
+</div>
+<script>
+    document.addEventListener('keydown', function(e) {
+        var aidMap = {
+            'F3': 'PF3', 'F7': 'PF7', 'F8': 'PF8',
+            'Enter': 'ENTER'
+        };
+        if (aidMap[e.key]) {
+            e.preventDefault();
+            document.getElementById('aidKey').value = aidMap[e.key];
+            document.getElementById('menuForm').submit();
+        }
+    });
+</script>
+</body>
+</html>

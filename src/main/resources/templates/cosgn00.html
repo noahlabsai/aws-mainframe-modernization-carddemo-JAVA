@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>CardDemo Sign-On</title>
+    <link rel="stylesheet" th:href="@{/css/3270.css}"/>
+</head>
+<body>
+<!--
+  BMS Map: COSGN0A from COSGN00.BMS
+  Original 3270 layout: 80×24 green screen
+  Row 01: TRNNAME  TITLE01                    CURDATE
+  Row 02: PGMNAME  TITLE02                    CURTIME
+  Row 06: "Sign On" centered
+  Row 10: "User ID" label + input
+  Row 12: "Password" label + input
+  Row 20: Error message
+  Row 24: PF keys
+-->
+<div class="screen">
+    <form method="post" th:action="@{/screen/signon}" id="signonForm">
+        <!-- Row 1: Header line 1 -->
+        <div class="row">
+            <span class="prot" th:text="${trnname}">CS00</span>
+            <span class="prot">  </span>
+            <span class="header" th:text="${title01}">AWS Mainframe Modernization</span>
+            <span class="prot" style="float:right" th:text="${curdate}">01/01/24</span>
+        </div>
+        <!-- Row 2: Header line 2 -->
+        <div class="row">
+            <span class="prot" th:text="${pgmname}">COSGN00C</span>
+            <span class="prot">  </span>
+            <span class="header" th:text="${title02}">CardDemo</span>
+            <span class="prot" style="float:right" th:text="${curtime}">12:00:00</span>
+        </div>
+        <!-- Row 3-5: blank -->
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 6: Screen title -->
+        <div class="row">
+            <span class="prot-brt">                              Sign On                              </span>
+        </div>
+        <!-- Row 7-9: blank -->
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 10: User ID -->
+        <div class="row">
+            <span class="prot">                User ID  : </span>
+            <input type="text" name="userid" class="unprot" size="8" maxlength="8"
+                   th:value="${userid}" autofocus="autofocus"/>
+        </div>
+        <!-- Row 11: blank -->
+        <div class="row">&nbsp;</div>
+        <!-- Row 12: Password -->
+        <div class="row">
+            <span class="prot">                Password : </span>
+            <input type="password" name="password" class="unprot-drk" size="8" maxlength="8"/>
+        </div>
+        <!-- Row 13-19: blank -->
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 20: Error message -->
+        <div class="row">
+            <span th:class="${errmsgColor == 'red'} ? 'msg-red' : 'msg-green'"
+                  th:text="${errmsg}">&nbsp;</span>
+        </div>
+        <!-- Row 21-23: blank -->
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <div class="row">&nbsp;</div>
+        <!-- Row 24: PF keys -->
+        <div class="row pfkeys">
+            <span class="blue">Enter=Submit  PF3=Exit</span>
+        </div>
+        <!-- Hidden AID key -->
+        <input type="hidden" name="aidKey" id="aidKey" value="ENTER"/>
+    </form>
+</div>
+<script>
+    // Capture PF keys (F3, F12, etc.) like a 3270 terminal
+    document.addEventListener('keydown', function(e) {
+        var aidMap = {
+            'F3': 'PF3', 'F4': 'PF4', 'F5': 'PF5', 'F6': 'PF6',
+            'F7': 'PF7', 'F8': 'PF8', 'F9': 'PF9', 'F10': 'PF10',
+            'F11': 'PF11', 'F12': 'PF12', 'Enter': 'ENTER'
+        };
+        if (aidMap[e.key]) {
+            e.preventDefault();
+            document.getElementById('aidKey').value = aidMap[e.key];
+            document.getElementById('signonForm').submit();
+        }
+    });
+</script>
+</body>
+</html>
