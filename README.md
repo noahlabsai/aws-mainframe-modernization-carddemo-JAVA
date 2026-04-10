@@ -281,6 +281,10 @@ carddemo-java/
 ```
 
 **File counts:** 233 main Java source files, 110 test files, 9 data files.
+## Image
+<img width="479" height="368" alt="image" src="https://github.com/user-attachments/assets/0fef7f8d-d3e7-4c98-922e-c79f3b842b20" />
+
+<img width="508" height="623" alt="image" src="https://github.com/user-attachments/assets/226adc19-0ea8-40c7-b971-03a30a67e0ab" />
 
 ## Support
 
